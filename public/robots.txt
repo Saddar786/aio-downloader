@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aio-downloader-ten.vercel.app/sitemap.xml
