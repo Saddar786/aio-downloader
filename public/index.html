@@ -3,68 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AIO Downloader — Free Video &amp; Audio Downloader Online</title>
-  <meta name="description" content="Download videos and audio online for free from YouTube, TikTok, Instagram, Facebook, X, and Pinterest with AIO Downloader. Fast, clean, and mobile-ready." />
-  <meta name="keywords" content="all in one downloader, video downloader, audio downloader, tiktok downloader, instagram reel downloader, youtube video saver, facebook video downloader" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- Primary SEO -->
+  <title>All In One Downloader — Free Online Video &amp; Audio Downloader (HD)</title>
+  <meta name="description" content="Free All In One Downloader to save videos and audio online in HD. Download from TikTok, Instagram Reels, YouTube, Facebook, X (Twitter), and Pinterest fast with no app required." />
+  <meta name="keywords" content="all in one downloader, all in one video downloader, online video downloader, free media downloader, tiktok video downloader without watermark, instagram reels downloader, facebook video downloader, youtube audio downloader, twitter video downloader, pinterest video downloader" />
+  <meta name="author" content="AIO Downloader" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#020617" />
   <link rel="canonical" href="https://aio-downloader-ten.vercel.app/" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AIO Downloader" />
+  <meta property="og:site_name" content="All In One Downloader" />
   <meta property="og:url" content="https://aio-downloader-ten.vercel.app/" />
-  <meta property="og:title" content="AIO Downloader — Free Video &amp; Audio Downloader Online" />
-  <meta property="og:description" content="Paste any supported video or audio link to fetch available download formats in seconds." />
+  <meta property="og:title" content="All In One Downloader — Free HD Video &amp; Audio Downloader" />
+  <meta property="og:description" content="Paste any public video or audio link from YouTube, TikTok, Instagram, Facebook, X, or Pinterest to download instantly." />
 
-  <!-- Twitter -->
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AIO Downloader — Free Video &amp; Audio Downloader Online" />
-  <meta name="twitter:description" content="Fast, clean web downloader for YouTube, TikTok, Instagram, Facebook, X, and Pinterest." />
+  <meta name="twitter:title" content="All In One Downloader — Free HD Video &amp; Audio Downloader" />
+  <meta name="twitter:description" content="Fast, clean, browser-based all in one downloader for popular social media platforms." />
 
-  <!-- Structured Data (SEO) -->
+  <!-- Structured Data (Google Rich Results) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "AIO Downloader",
+          "name": "All In One Downloader",
+          "alternateName": "AIO Downloader",
           "url": "https://aio-downloader-ten.vercel.app/",
           "applicationCategory": "MultimediaApplication",
-          "operatingSystem": "Any",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
           "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Online media downloader supporting YouTube, TikTok, Instagram, Facebook, X, and Pinterest links."
+          "description": "Free All In One Downloader web tool to fetch downloadable video and audio formats from YouTube, TikTok, Instagram, Facebook, X, and Pinterest."
         },
         {
           "@type": "FAQPage",
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Is AIO Downloader free to use?",
+              "name": "What is All In One Downloader?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, you can paste a supported link and fetch available download options free of charge."
+                "text": "All In One Downloader is a free browser-based media downloader that lets you paste public video or audio links from supported social media platforms and save available formats directly."
               }
             },
             {
               "@type": "Question",
-              "name": "Which platforms are supported?",
+              "name": "Which websites work with this All In One Video Downloader?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The interface supports fetching media links for YouTube, TikTok, Instagram, Facebook, X, and Pinterest depending on API availability."
+                "text": "You can use it for public links from YouTube, TikTok, Instagram, Facebook, X (Twitter), and Pinterest depending on upstream API availability."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I use it on mobile and desktop browsers?",
+              "name": "Do I need to install any app or software?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes, the layout is responsive across Android, iOS, tablets, and desktop browsers."
+                "text": "No installation is required. All In One Downloader works directly inside mobile and desktop web browsers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does a video sometimes open in a new tab instead of downloading?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Some external servers block direct cross-origin blob downloads, so the downloader automatically falls back to opening the media stream in a new tab."
               }
             }
           ]
@@ -73,27 +86,45 @@
     }
   </script>
 
+  <!--
+    ================================================================
+    ADSENSE GLOBAL SCRIPT (Jab AdSense approve ho jaye to uncomment karein)
+    ================================================================
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+      crossorigin="anonymous"></script>
+  -->
+
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .glass-grid {
+    body {
+      background-color: #020617;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), transparent 55%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.22), transparent),
+        radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.10), transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+    }
+    .ad-slot {
+      min-height: 90px;
+      border: 1px dashed rgba(100, 116, 139, 0.35);
+      background: rgba(15, 23, 42, 0.55);
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col glass-grid selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Header / Navigation -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-lg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2.5 font-bold text-white tracking-tight">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-sm">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 font-black text-base shadow-lg shadow-emerald-500/20">
           ↓
         </span>
-        <span>AIO Downloader</span>
+        <div class="leading-tight">
+          <span class="block font-bold text-white tracking-tight text-sm sm:text-base">All In One Downloader</span>
+          <span class="block text-[10px] text-emerald-400 font-medium tracking-wide uppercase">Fast HD Media Saver</span>
+        </div>
       </a>
 
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm text-slate-300">
@@ -103,45 +134,44 @@
         <a href="#faq" class="hover:text-emerald-400 transition">FAQ</a>
       </nav>
 
-      <a href="#downloader" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition">
-        Start Downloading
+      <a href="#downloader" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">
+        Download Now
       </a>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main id="top" class="flex-1">
-    <!-- Hero & Downloader Section -->
-    <section id="downloader" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-800/70 text-emerald-300 text-xs font-medium mb-4">
+    <!-- Hero + Tool Section -->
+    <section id="downloader" class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-700/60 text-emerald-300 text-xs font-medium mb-4">
           <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Instant Media Link Resolver
+          Free Online All In One Video &amp; Audio Downloader
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          All-In-One Video &amp; Audio <span class="text-emerald-400">Downloader</span>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+          All In One <span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Downloader</span>
         </h1>
-        <p class="mt-3 text-sm sm:text-base text-slate-400">
-          YouTube • TikTok • Instagram • Facebook • X • Pinterest — paste a public link below to fetch available formats.
+        <p class="mt-4 text-sm sm:text-base text-slate-300/90 max-w-2xl mx-auto leading-relaxed">
+          Save public videos, reels, shorts, and audio online in seconds from YouTube, TikTok, Instagram, Facebook, X, and Pinterest — completely free in your browser.
         </p>
       </div>
 
-      <!-- Downloader Card (Preserves original IDs & API contract) -->
-      <div class="w-full max-w-2xl mx-auto bg-slate-900/90 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/40">
+      <!-- Glassmorphism Downloader Card -->
+      <div class="w-full max-w-2xl mx-auto bg-slate-900/85 backdrop-blur-xl border border-slate-700/70 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/60">
         <form id="dlForm" class="flex flex-col sm:flex-row gap-2.5">
-          <label for="videoUrl" class="sr-only">Video or audio URL</label>
+          <label for="videoUrl" class="sr-only">Paste video or audio URL</label>
           <div class="relative flex-1">
             <input
               type="url"
               id="videoUrl"
               required
-              placeholder="Paste video or audio link here..."
-              class="w-full bg-slate-950/90 border border-slate-700 rounded-xl pl-4 pr-16 py-3.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition"
+              placeholder="Paste YouTube, TikTok, Instagram, Facebook, X link..."
+              class="w-full bg-slate-950/90 border border-slate-700 rounded-2xl pl-4 pr-20 py-3.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition"
             />
             <button
               type="button"
               id="pasteBtn"
-              class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+              class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
             >
               Paste
             </button>
@@ -149,23 +179,27 @@
           <button
             type="submit"
             id="submitBtn"
-            class="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-semibold px-7 py-3.5 rounded-xl text-sm transition cursor-pointer shrink-0"
+            class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-60 text-white font-semibold px-7 py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-600/25 transition cursor-pointer shrink-0"
           >
             Download
           </button>
         </form>
 
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <span>Supports direct stream fetch with automatic browser fallback.</span>
-          <button type="button" id="clearBtn" class="hover:text-slate-200 underline underline-offset-2 cursor-pointer">
-            Clear
+        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/70">MP4 HD</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/70">MP3 Audio</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/70">No Login</span>
+          </div>
+          <button type="button" id="clearBtn" class="hover:text-emerald-400 underline underline-offset-2 cursor-pointer transition">
+            Clear link
           </button>
         </div>
 
-        <div id="statusBox" role="status" aria-live="polite" class="hidden mt-4 p-3.5 rounded-xl text-sm"></div>
+        <div id="statusBox" role="status" aria-live="polite" class="hidden mt-4 p-3.5 rounded-2xl text-sm"></div>
 
         <div id="resultBox" class="hidden mt-6 border-t border-slate-800 pt-5 space-y-4">
-          <div class="flex flex-col sm:flex-row gap-4 sm:items-center bg-slate-950/60 border border-slate-800/80 p-3.5 rounded-2xl">
+          <div class="flex flex-col sm:flex-row gap-4 sm:items-center bg-slate-950/70 border border-slate-800 p-3.5 rounded-2xl">
             <img id="thumbImg" src="" alt="Thumbnail" class="hidden w-full sm:w-32 h-24 sm:h-20 object-cover rounded-xl border border-slate-700 shrink-0" />
             <div class="flex-1 min-w-0">
               <span id="platformBadge" class="inline-block text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-md bg-emerald-950 text-emerald-400 border border-emerald-800 mb-1.5"></span>
@@ -176,84 +210,121 @@
           <div id="linksContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
+
+      <!-- AD SLOT 1: Below Downloader Box (Highest CTR) -->
+      <div class="max-w-3xl mx-auto mt-8">
+        <div class="ad-slot rounded-2xl p-3 flex items-center justify-center text-center text-[11px] text-slate-500">
+          <!-- Yahan AdSense / Adsterra / Monetag Responsive Banner Code Paste Karein -->
+          <span>Advertisement Space (Responsive Banner — 728x90 / Auto)</span>
+        </div>
+      </div>
     </section>
 
     <!-- Supported Platforms -->
-    <section id="platforms" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/70">
+    <section id="platforms" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/70">
       <div class="text-center mb-8">
-        <h2 class="text-xl sm:text-2xl font-bold text-white">Supported Platforms</h2>
-        <p class="text-slate-400 text-sm mt-1">One clean interface for popular social and video links.</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Supported Platforms</h2>
+        <p class="text-slate-400 text-sm mt-1.5">One fast All In One Downloader for your favorite social apps.</p>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center text-sm">
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl py-4 px-3 font-medium text-slate-200">YouTube</div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl py-4 px-3 font-medium text-slate-200">TikTok</div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl py-4 px-3 font-medium text-slate-200">Instagram</div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl py-4 px-3 font-medium text-slate-200">Facebook</div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl py-4 px-3 font-medium text-slate-200">X / Twitter</div>
-        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl py-4 px-3 font-medium text-slate-200">Pinterest</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div class="bg-slate-900/75 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 text-center transition">
+          <div class="text-base font-bold text-white">YouTube</div>
+          <div class="text-[11px] text-slate-400 mt-1">Videos &amp; Shorts</div>
+        </div>
+        <div class="bg-slate-900/75 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 text-center transition">
+          <div class="text-base font-bold text-white">TikTok</div>
+          <div class="text-[11px] text-slate-400 mt-1">HD Clips</div>
+        </div>
+        <div class="bg-slate-900/75 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 text-center transition">
+          <div class="text-base font-bold text-white">Instagram</div>
+          <div class="text-[11px] text-slate-400 mt-1">Reels &amp; Posts</div>
+        </div>
+        <div class="bg-slate-900/75 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 text-center transition">
+          <div class="text-base font-bold text-white">Facebook</div>
+          <div class="text-[11px] text-slate-400 mt-1">Watch &amp; Reels</div>
+        </div>
+        <div class="bg-slate-900/75 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 text-center transition">
+          <div class="text-base font-bold text-white">X / Twitter</div>
+          <div class="text-[11px] text-slate-400 mt-1">Public Videos</div>
+        </div>
+        <div class="bg-slate-900/75 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-4 text-center transition">
+          <div class="text-base font-bold text-white">Pinterest</div>
+          <div class="text-[11px] text-slate-400 mt-1">Video Pins</div>
+        </div>
       </div>
     </section>
 
     <!-- How It Works -->
     <section id="how-it-works" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      <h2 class="text-2xl font-bold text-white text-center mb-8">How It Works</h2>
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">How to Use All In One Downloader</h2>
+        <p class="text-slate-400 text-sm mt-1.5">Three simple steps to save media online.</p>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <article class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 font-bold text-sm mb-3">1</span>
-          <h3 class="font-semibold text-white text-base">Copy the Link</h3>
-          <p class="text-slate-400 text-sm mt-1.5">Copy the public video, reel, short, or audio URL from your source app or browser.</p>
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-sm mb-4">1</span>
+          <h3 class="font-semibold text-white text-lg">Copy Media Link</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Open YouTube, TikTok, Instagram, Facebook, X, or Pinterest and copy the public video or audio URL.</p>
         </article>
         <article class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 font-bold text-sm mb-3">2</span>
-          <h3 class="font-semibold text-white text-base">Paste &amp; Fetch</h3>
-          <p class="text-slate-400 text-sm mt-1.5">Paste the link into AIO Downloader and click Download to query available streams.</p>
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-sm mb-4">2</span>
+          <h3 class="font-semibold text-white text-lg">Paste &amp; Fetch</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Tap the Paste button inside the downloader box above and hit Download to load available qualities.</p>
         </article>
         <article class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 font-bold text-sm mb-3">3</span>
-          <h3 class="font-semibold text-white text-base">Save Your File</h3>
-          <p class="text-slate-400 text-sm mt-1.5">Choose your preferred quality button to start direct saving or open the stream.</p>
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-sm mb-4">3</span>
+          <h3 class="font-semibold text-white text-lg">Download Instantly</h3>
+          <p class="text-slate-400 text-sm mt-2 leading-relaxed">Select your preferred HD video or audio format button to save it straight to your phone or PC.</p>
         </article>
       </div>
     </section>
 
+    <!-- AD SLOT 2: Mid-Page In-Article / Display Ad -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 my-4">
+      <div class="ad-slot rounded-2xl p-4 flex items-center justify-center text-center text-[11px] text-slate-500">
+        <!-- Yahan Mid-Page AdSense / Native Ad Code Paste Karein -->
+        <span>Advertisement Space (In-Content / Display Ad)</span>
+      </div>
+    </div>
+
     <!-- Features -->
     <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      <h2 class="text-2xl font-bold text-white text-center mb-8">Why Use AIO Downloader</h2>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-8">Why Choose This Online Video Downloader?</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-          <h3 class="font-semibold text-white text-sm">No Heavy Software</h3>
-          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Runs directly in mobile and desktop browsers with zero extensions required.</p>
+        <div class="bg-slate-900/65 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-semibold text-white text-sm">100% Browser-Based</h3>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">No APK, software, or browser extension needed. Works smoothly on Android, iOS, Windows, and macOS.</p>
         </div>
-        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-          <h3 class="font-semibold text-white text-sm">Smart Fallback</h3>
-          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Attempts blob download first and gracefully falls back when cross-origin headers block it.</p>
+        <div class="bg-slate-900/65 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-semibold text-white text-sm">Smart Stream Fallback</h3>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">Tries direct blob download first and automatically opens the stream if a host blocks CORS requests.</p>
         </div>
-        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-          <h3 class="font-semibold text-white text-sm">Format Preview</h3>
-          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Displays thumbnail, detected platform badge, title, and resolution buttons together.</p>
+        <div class="bg-slate-900/65 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-semibold text-white text-sm">Multiple Formats</h3>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">Preview thumbnail, platform source, title, and choose from available video or audio buttons.</p>
         </div>
-        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5">
-          <h3 class="font-semibold text-white text-sm">Clean UI</h3>
-          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Distraction-free dark layout optimized for fast reading and low data overhead.</p>
+        <div class="bg-slate-900/65 border border-slate-800 rounded-2xl p-5">
+          <h3 class="font-semibold text-white text-sm">Fast &amp; Lightweight</h3>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">Clean dark interface engineered for fast loading, mobile usability, and better search visibility.</p>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
     <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-      <h2 class="text-2xl font-bold text-white text-center mb-6">Frequently Asked Questions</h2>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white text-center mb-6">Frequently Asked Questions</h2>
       <div class="space-y-3">
-        <details class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
-          <summary class="font-medium text-white cursor-pointer text-sm">Why did a download open in a new tab?</summary>
-          <p class="text-slate-400 text-xs mt-2 leading-relaxed">Some upstream media hosts restrict direct cross-origin blob downloads, so the app automatically falls back to opening the stream.</p>
+        <details class="bg-slate-900/75 border border-slate-800 rounded-2xl p-4">
+          <summary class="font-semibold text-white cursor-pointer text-sm">Is All In One Downloader free?</summary>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">Yes, the web tool is free to use with no account or registration required.</p>
         </details>
-        <details class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
-          <summary class="font-medium text-white cursor-pointer text-sm">Does this tool work on private or login-only posts?</summary>
-          <p class="text-slate-400 text-xs mt-2 leading-relaxed">No. Only publicly accessible URLs returned by the backend resolver can be processed.</p>
+        <details class="bg-slate-900/75 border border-slate-800 rounded-2xl p-4">
+          <summary class="font-semibold text-white cursor-pointer text-sm">Can I download private or login-only videos?</summary>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">No. Only publicly accessible links returned by the resolver API can be processed.</p>
         </details>
-        <details class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4">
-          <summary class="font-medium text-white cursor-pointer text-sm">Can I share this tool with others?</summary>
-          <p class="text-slate-400 text-xs mt-2 leading-relaxed">Yes, you can share <span class="text-slate-200">https://aio-downloader-ten.vercel.app/</span> directly[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).</p>
+        <details class="bg-slate-900/75 border border-slate-800 rounded-2xl p-4">
+          <summary class="font-semibold text-white cursor-pointer text-sm">Why did my file open in a new tab?</summary>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">When a remote server prevents direct blob saving, the downloader opens the direct stream in a new tab so you can still save it.</p>
         </details>
       </div>
     </section>
@@ -262,7 +333,7 @@
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-slate-950/90 py-8 px-4 sm:px-6 text-xs text-slate-400">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p>© <span id="year"></span> AIO Downloader. Respect copyright and platform terms of service.</p>
+      <p>© <span id="year"></span> All In One Downloader. For personal use only — respect copyright and platform terms.</p>
       <div class="flex items-center gap-5">
         <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
         <a href="#downloader" class="hover:text-emerald-400 transition">Downloader</a>
@@ -294,7 +365,7 @@
           urlInput.focus();
         }
       } catch {
-        showStatus("Clipboard access blocked. Paste manually with Ctrl+V / long-press.", true);
+        showStatus("Clipboard blocked by browser. Paste manually with Ctrl+V or long-press.", true);
       }
     });
 
@@ -308,7 +379,7 @@
 
     function showStatus(msg, isError = false) {
       statusBox.textContent = msg;
-      statusBox.className = `mt-4 p-3.5 rounded-xl text-sm ${
+      statusBox.className = `mt-4 p-3.5 rounded-2xl text-sm ${
         isError
           ? "bg-red-950/70 border border-red-800 text-red-300"
           : "bg-slate-800/90 border border-slate-700 text-slate-300"
