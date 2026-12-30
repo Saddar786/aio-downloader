@@ -1,5 +1,10 @@
 {
   "version": 2,
+  "functions": {
+    "api/zameen/*.js": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     { "source": "/zameen", "destination": "/public/zameen/index.html" },
     { "source": "/zameen/", "destination": "/public/zameen/index.html" },
