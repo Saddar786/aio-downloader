@@ -34,12 +34,25 @@ function parseRecords(html) {
   return rows;
 }
 
+async function fetchWithTimeout(url, opts, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(url, { ...opts, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
 
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
+
+  let postStatus = null;
+  let stage = "init";
 
   try {
     const bodyData = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
@@ -65,41 +78,53 @@ module.exports = async (req, res) => {
       btnSearch: "Search"
     });
 
-    const postRes = await fetch(`${BASE}/SearchCNIC.aspx`, {
-      method: "POST",
-      redirect: "manual",
-      headers: {
-        "User-Agent": UA,
-        "Content-Type": "application/x-www-form-urlencoded",
-        Cookie: sessionState.cookie,
-        Origin: BASE,
-        Referer: `${BASE}/SearchCNIC.aspx`
+    stage = "POST /SearchCNIC.aspx";
+    const postRes = await fetchWithTimeout(
+      `${BASE}/SearchCNIC.aspx`,
+      {
+        method: "POST",
+        redirect: "manual",
+        headers: {
+          "User-Agent": UA,
+          "Content-Type": "application/x-www-form-urlencoded",
+          Cookie: sessionState.cookie,
+          Origin: BASE,
+          Referer: `${BASE}/SearchCNIC.aspx`,
+          Connection: "close"
+        },
+        body: formBody.toString()
       },
-      body: formBody,
-      signal: AbortSignal.timeout(12000)
-    });
+      15000
+    );
+    postStatus = postRes.status;
 
     const location = postRes.headers.get("location") || "";
     const recUrl = location
       ? new URL(location, BASE).toString()
       : `${BASE}/SearchCNICRec.aspx?NIC=${encodeURIComponent(cnic)}`;
 
-    const getRes = await fetch(recUrl, {
-      headers: {
-        "User-Agent": UA,
-        Cookie: sessionState.cookie,
-        Referer: `${BASE}/SearchCNIC.aspx`
+    stage = "GET /SearchCNICRec.aspx";
+    const getRes = await fetchWithTimeout(
+      recUrl,
+      {
+        headers: {
+          "User-Agent": UA,
+          Cookie: sessionState.cookie,
+          Referer: `${BASE}/SearchCNIC.aspx`,
+          Connection: "close"
+        }
       },
-      signal: AbortSignal.timeout(12000)
-    });
+      12000
+    );
 
     const html = await getRes.text();
     const records = parseRecords(html);
+    const hasNoRecordModal = /NoRecordModal|No record found/i.test(html);
 
-    if (!records.length && !location) {
+    if (!records.length && !location && !hasNoRecordModal) {
       return res.status(401).json({
         ok: false,
-        postStatus: postRes.status,
+        postStatus,
         error: "CAPTCHA ya session reject hua — Refresh dabayein"
       });
     }
@@ -107,16 +132,18 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       ok: true,
       cnic,
-      postStatus: postRes.status,
+      postStatus,
       getStatus: getRes.status,
       redirectLocation: location || null,
       count: records.length,
       records
     });
   } catch (err) {
-    return res.status(500).json({
+    const isAbort = err?.name === "AbortError" || err?.name === "TimeoutError";
+    return res.status(504).json({
       ok: false,
-      error: err?.name === "TimeoutError" ? "Upstream timeout (12s)" : (err?.message || "Search failed")
+      postStatus,
+      error: isAbort ? `Timeout at ${stage}` : (err?.message || "Search failed")
     });
   }
 };
