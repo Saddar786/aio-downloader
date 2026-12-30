@@ -95,6 +95,7 @@
       background: #0b111c;
       border: 1px solid var(--border);
       color: var(--muted);
+      word-break: break-word;
     }
     .status.ok { border-color: rgba(34,197,94,.45); color: #86efac; }
     .status.err { border-color: rgba(248,113,113,.45); color: #fca5a5; }
@@ -181,6 +182,15 @@
 
     const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
+    async function readJsonSafe(res) {
+      const raw = await res.text();
+      try {
+        return JSON.parse(raw);
+      } catch {
+        throw new Error(`HTTP ${res.status}: ${raw.slice(0, 140) || "Non-JSON response"}`);
+      }
+    }
+
     function setStatus(msg, type = "") {
       statusEl.className = `status ${type}`.trim();
       statusEl.textContent = msg;
@@ -196,12 +206,17 @@
       setStatus("CAPTCHA aur session load ho raha hai...");
       try {
         const res = await fetch(`${API_BASE}/init`);
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Init failed");
+        const data = await readJsonSafe(res);
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         sessionState = data.sessionState;
-        if (data.captchaDataUrl) capImg.src = data.captchaDataUrl;
+        if (data.captchaDataUrl) {
+          capImg.src = data.captchaDataUrl;
+          setStatus("Ready. CNIC aur CAPTCHA likh kar Search dabayein.", "ok");
+        } else {
+          capImg.removeAttribute("src");
+          setStatus("Session mila, lekin CAPTCHA image nahi mili (upstream structure check karein).", "err");
+        }
         capEl.value = "";
-        setStatus("Ready. CNIC aur CAPTCHA likh kar Search dabayein.", "ok");
       } catch (err) {
         setStatus(`API error: ${err.message}`, "err");
       }
@@ -243,8 +258,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ sessionState, cnic, captcha })
         });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Search failed");
+        const data = await readJsonSafe(res);
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
         lastCnic = data.cnic;
         lastRecords = data.records || [];
