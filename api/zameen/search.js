@@ -53,6 +53,7 @@ module.exports = async (req, res) => {
 
   let postStatus = null;
   let stage = "init";
+  let recUrl = "";
 
   try {
     const bodyData = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
@@ -99,7 +100,7 @@ module.exports = async (req, res) => {
     postStatus = postRes.status;
 
     const location = postRes.headers.get("location") || "";
-    const recUrl = location
+    recUrl = location
       ? new URL(location, BASE).toString()
       : `${BASE}/SearchCNICRec.aspx?NIC=${encodeURIComponent(cnic)}`;
 
@@ -114,7 +115,7 @@ module.exports = async (req, res) => {
           Connection: "close"
         }
       },
-      12000
+      105000
     );
 
     const html = await getRes.text();
@@ -125,6 +126,7 @@ module.exports = async (req, res) => {
       return res.status(401).json({
         ok: false,
         postStatus,
+        recUrl,
         error: "CAPTCHA ya session reject hua — Refresh dabayein"
       });
     }
@@ -135,6 +137,7 @@ module.exports = async (req, res) => {
       postStatus,
       getStatus: getRes.status,
       redirectLocation: location || null,
+      recUrl,
       count: records.length,
       records
     });
@@ -143,6 +146,7 @@ module.exports = async (req, res) => {
     return res.status(504).json({
       ok: false,
       postStatus,
+      recUrl: recUrl || null,
       error: isAbort ? `Timeout at ${stage}` : (err?.message || "Search failed")
     });
   }
