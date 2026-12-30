@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sindh Zameen — CNIC Search</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --card: #111827;
+      --card-2: #182235;
+      --border: #24324a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 44px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 1.15rem; }
+    .sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    form {
+      display: grid;
+      grid-template-columns: 1.7fr auto 140px auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      form { grid-template-columns: 1fr 1fr; }
+      #cnic { grid-column: 1 / -1; }
+    }
+    input {
+      width: 100%;
+      background: #0b111c;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--green); }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { border-color: var(--blue); }
+    button.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+    img.cap {
+      height: 44px;
+      min-width: 105px;
+      border-radius: 9px;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+    }
+    .status {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      background: #0b111c;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status.ok { border-color: rgba(34,197,94,.45); color: #86efac; }
+    .status.err { border-color: rgba(248,113,113,.45); color: #fca5a5; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: var(--card-2); color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    tbody tr:last-child td { border-bottom: none; }
+    .pill { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .buyer { background: rgba(34,197,94,.15); color: #4ade80; }
+    .seller { background: rgba(245,158,11,.15); color: #fbbf24; }
+    .toast {
+      position: fixed; right: 18px; bottom: 18px;
+      background: #0f291c; border: 1px solid var(--green); color: #86efac;
+      padding: 10px 14px; border-radius: 10px; font-size: 0.85rem;
+      opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <h1>Sindh Zameen CNIC Search</h1>
+          <div class="sub">Route: <code>/zameen</code> → API: <code>/api/zameen/init</code> &amp; <code>/api/zameen/search</code></div>
+        </div>
+        <div class="btns">
+          <button type="button" id="btnCopyJson">Copy JSON</button>
+          <button type="button" id="btnCsv">Export CSV</button>
+        </div>
+      </div>
+
+      <form id="searchForm">
+        <input id="cnic" type="text" inputmode="numeric" maxlength="15" placeholder="13-digit CNIC (e.g. 4520515657331)" required />
+        <img id="capImg" class="cap" alt="CAPTCHA" />
+        <input id="captcha" type="text" maxlength="10" placeholder="CAPTCHA" required />
+        <button type="submit" class="primary" id="btnSearch">Search</button>
+        <button type="button" id="btnRefresh">Refresh</button>
+      </form>
+
+      <div id="status" class="status">Session load ho raha hai...</div>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>District</th><th>Taluka</th><th>Deh</th><th>Person</th>
+            <th>Scan No</th><th>Entry No</th><th>Date</th><th>Status</th><th>Reason</th><th>Register</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="11" style="text-align:center;color:#94a3b8;padding:22px;">Koi record load nahi hua</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    const API_BASE = "/api/zameen";
+    let sessionState = null;
+    let lastRecords = [];
+    let lastCnic = "";
+
+    const cnicEl = document.getElementById("cnic");
+    const capEl = document.getElementById("captcha");
+    const capImg = document.getElementById("capImg");
+    const statusEl = document.getElementById("status");
+    const tbody = document.getElementById("tbody");
+    const toast = document.getElementById("toast");
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    function setStatus(msg, type = "") {
+      statusEl.className = `status ${type}`.trim();
+      statusEl.textContent = msg;
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1500);
+    }
+
+    async function initCaptcha() {
+      setStatus("CAPTCHA aur session load ho raha hai...");
+      try {
+        const res = await fetch(`${API_BASE}/init`);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Init failed");
+        sessionState = data.sessionState;
+        if (data.captchaDataUrl) capImg.src = data.captchaDataUrl;
+        capEl.value = "";
+        setStatus("Ready. CNIC aur CAPTCHA likh kar Search dabayein.", "ok");
+      } catch (err) {
+        setStatus(`API error: ${err.message}`, "err");
+      }
+    }
+
+    function renderRows(rows) {
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:#94a3b8;padding:22px;">No record found</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const st = String(r.status || "").toLowerCase();
+        const badge = st.includes("buyer") ? `<span class="pill buyer">${esc(r.status)}</span>`
+          : st.includes("seller") ? `<span class="pill seller">${esc(r.status)}</span>`
+          : esc(r.status);
+        return `<tr>
+          <td>${esc(r.sno)}</td><td>${esc(r.district)}</td><td>${esc(r.taluka)}</td><td>${esc(r.deh)}</td>
+          <td><strong>${esc(r.person)}</strong></td><td>${esc(r.scan_no)}</td><td>${esc(r.entry_no)}</td>
+          <td>${esc(r.entry_date)}</td><td>${badge}</td><td>${esc(r.reason)}</td><td>${esc(r.register)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("btnRefresh").addEventListener("click", initCaptcha);
+
+    document.getElementById("searchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cnic = cnicEl.value.replace(/\D/g, "");
+      const captcha = capEl.value.trim();
+      if (cnic.length !== 13) return setStatus("13-digit CNIC enter karein.", "err");
+
+      const btn = document.getElementById("btnSearch");
+      btn.disabled = true;
+      setStatus("Searching (POST 302 → GET 200)...");
+
+      try {
+        const res = await fetch(`${API_BASE}/search`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionState, cnic, captcha })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Search failed");
+
+        lastCnic = data.cnic;
+        lastRecords = data.records || [];
+        renderRows(lastRecords);
+        setStatus(`CNIC ${data.cnic}: ${lastRecords.length} record(s) (POST ${data.postStatus} → GET ${data.getStatus})`, "ok");
+        initCaptcha();
+      } catch (err) {
+        setStatus(`Failed: ${err.message}`, "err");
+        initCaptcha();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("btnCopyJson").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(JSON.stringify(lastRecords, null, 2));
+      showToast("JSON copied");
+    });
+
+    document.getElementById("btnCsv").addEventListener("click", () => {
+      const cols = ["sno","district","taluka","deh","person","scan_no","entry_no","entry_date","status","reason","register"];
+      const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = [cols.join(","), ...lastRecords.map(r => cols.map(c => q(r[c])).join(","))].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      a.download = `sindhzameen_${lastCnic || "records"}.csv`;
+      a.click();
+    });
+
+    initCaptcha();
+  </script>
+</body>
+</html>
