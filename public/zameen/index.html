@@ -42,13 +42,30 @@
     .btns { display: flex; flex-wrap: wrap; gap: 8px; }
     form {
       display: grid;
-      grid-template-columns: 1.7fr auto 140px auto auto;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
       align-items: center;
     }
-    @media (max-width: 820px) {
-      form { grid-template-columns: 1fr 1fr; }
-      #cnic { grid-column: 1 / -1; }
+    #cnic { grid-column: 1 / -1; }
+    img.cap {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: 260px;
+      height: 54px;
+      border-radius: 9px;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+    }
+    #captcha { grid-column: 1 / -1; }
+    @media (min-width: 821px) {
+      form {
+        grid-template-columns: 1.7fr auto 160px auto auto;
+      }
+      #cnic { grid-column: auto; }
+      img.cap { grid-column: auto; width: 130px; max-width: none; height: 46px; }
+      #captcha { grid-column: auto; }
     }
     input {
       width: 100%;
@@ -77,15 +94,6 @@
       background: var(--green);
       border-color: var(--green);
       color: #052e16;
-    }
-    img.cap {
-      height: 44px;
-      min-width: 105px;
-      border-radius: 9px;
-      background: #fff;
-      padding: 2px;
-      object-fit: contain;
-      border: 1px solid var(--border);
     }
     .status {
       margin-top: 12px;
@@ -140,7 +148,7 @@
       </div>
 
       <form id="searchForm">
-        <input id="cnic" type="text" inputmode="numeric" maxlength="15" placeholder="13-digit CNIC (e.g. 4520515657331)" required />
+        <input id="cnic" type="text" inputmode="numeric" maxlength="13" placeholder="13-digit CNIC (e.g. 4520515657331)" required />
         <img id="capImg" class="cap" alt="CAPTCHA" />
         <input id="captcha" type="text" maxlength="10" placeholder="CAPTCHA" required />
         <button type="submit" class="primary" id="btnSearch">Search</button>
@@ -214,7 +222,7 @@
           setStatus("Ready. CNIC aur CAPTCHA likh kar Search dabayein.", "ok");
         } else {
           capImg.removeAttribute("src");
-          setStatus("Session mila, lekin CAPTCHA image nahi mili (upstream structure check karein).", "err");
+          setStatus("Session mila, lekin CAPTCHA image nahi mili.", "err");
         }
         capEl.value = "";
       } catch (err) {
@@ -259,16 +267,20 @@
           body: JSON.stringify({ sessionState, cnic, captcha })
         });
         const data = await readJsonSafe(res);
-        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        if (!res.ok || !data.ok) {
+          throw new Error(`${data.error || "Search failed"} (POST ${data.postStatus || "-"})`);
+        }
 
         lastCnic = data.cnic;
         lastRecords = data.records || [];
         renderRows(lastRecords);
-        setStatus(`CNIC ${data.cnic}: ${lastRecords.length} record(s) (POST ${data.postStatus} → GET ${data.getStatus})`, "ok");
-        initCaptcha();
+        setStatus(
+          `CNIC ${data.cnic}: ${lastRecords.length} record(s) (POST ${data.postStatus} → GET ${data.getStatus})`,
+          "ok"
+        );
+        await initCaptcha();
       } catch (err) {
-        setStatus(`Failed: ${err.message}`, "err");
-        initCaptcha();
+        setStatus(`Failed: ${err.message} — Refresh dabayein agar naya CAPTCHA chahiye.`, "err");
       } finally {
         btn.disabled = false;
       }
