@@ -2,7 +2,7 @@
   "version": 2,
   "functions": {
     "api/zameen/*.js": {
-      "maxDuration": 30
+      "maxDuration": 120
     }
   },
   "rewrites": [
